@@ -22,3 +22,4 @@ htmlcov/
 # Generated model artifacts
 models/*.pkl
 models/*.joblib
+!models/traffic_model.pkl

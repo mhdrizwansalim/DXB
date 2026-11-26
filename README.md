@@ -40,7 +40,7 @@ Python 3.10 or later is recommended. Dependencies are listed in `requirements.tx
 From the project directory:
 
 ```bash
-cd /Users/rizwansalim/Desktop/DXB/dubai-traffic-prediction
+cd ~/Desktop/DXB
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -75,7 +75,15 @@ The source provides timestamps, city, a live traffic-index field as recorded his
 
 ## Model status and methodology
 
-No trained model artifact is currently included. The prediction and performance pages remain explicit about this and do not display fabricated results. After training a model, save it to `models/traffic_model.pkl` using the bundle shape expected by `dashboard/app.py`.
+The included `models/traffic_model.pkl` bundle was trained from the historical Dubai subset using a chronological holdout. The notebook compared Linear Regression, Random Forest, and XGBoost and selected the model with the lowest measured test MAE:
+
+| Model | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| XGBoost (selected) | 6.684 | 10.457 | 0.526 |
+| Random Forest | 7.483 | 11.270 | 0.449 |
+| Linear Regression | 7.659 | 11.440 | 0.433 |
+
+These are calculated scores for a small historical holdout, not a guarantee of future performance. The prediction target is `TrafficIndexLive`, treated as a historical congestion-index proxy—not vehicle volume or a congestion percentage. The model was trained through `2022-12-31 13:46:30`. Predictions for later dates are model estimates, not live traffic observations.
 
 The intended modeling target is `TrafficIndexLive`, treated as a historical congestion-index proxy—not vehicle volume or a congestion percentage. Model evaluation should use a chronological holdout to avoid training on future observations.
 
@@ -89,7 +97,7 @@ GitHub stores the project code; it does not run Streamlit apps by itself. To pub
 4. Set the app file to `dashboard/app.py`.
 5. Deploy. Streamlit Community Cloud will provide a hosted URL.
 
-Do not commit virtual environments, credentials, or secrets. The repository `.gitignore` excludes local environments and generated model files.
+Do not commit virtual environments, credentials, or secrets. The repository `.gitignore` excludes local environments and generated model files other than the small `models/traffic_model.pkl` artifact required by the deployed prediction and model-performance pages.
 
 ## Limitations
 
